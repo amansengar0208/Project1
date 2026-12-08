@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYAAN-SETU | AI Capacity-Building &amp; Competency Platform (OSS)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">GS</div>
+      <div>
+        <h1 class="brand-title">GYAAN-SETU</h1>
+        <p class="brand-subtitle">AI Capacity-Building &amp; Competency Platform • Official Statistical System</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="profile-label" for="profileSelect">Active Profile</label>
+      <select id="profileSelect" class="select-input" aria-label="Select active learner or admin profile"></select>
+      <span id="roleBadge" class="badge badge-navy">Statistical Analyst</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Primary workflow navigation">
+      <div class="nav-group-label">Core Workflow</div>
+      <button class="nav-btn active" data-view="diagnostics">
+        <span class="nav-step">1</span> Role &amp; Diagnostics
+      </button>
+      <button class="nav-btn" data-view="gaps">
+        <span class="nav-step">2</span> Competency Gaps
+      </button>
+      <button class="nav-btn" data-view="igot">
+        <span class="nav-step">3</span> iGOT Pathways
+      </button>
+      <button class="nav-btn" data-view="upload">
+        <span class="nav-step">4</span> Upload &amp; MCQ Gen
+      </button>
+      <button class="nav-btn" data-view="quiz">
+        <span class="nav-step">5</span> Practice Quizzes
+      </button>
+      <button class="nav-btn" data-view="analytics">
+        <span class="nav-step">6</span> Progress Analytics
+      </button>
+
+      <div class="nav-group-label nav-admin-divider">Governance (RBAC)</div>
+      <button class="nav-btn" data-view="admin" id="adminNavBtn">
+        <span class="nav-step">7</span> Admin &amp; Benchmarks
+      </button>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-note">
+          <strong>Aligned Ecosystem:</strong> iGOT Karmayogi &amp; MoSPI OSS Competency Schema
+        </p>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- Top KPI Strip matching Figure 5.14 -->
+      <section class="kpi-grid" aria-label="Competency summary metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Readiness Index (S<sub>readiness</sub>)</div>
+          <div class="kpi-value" id="kpiReadiness">— / 100</div>
+          <div class="kpi-meta" id="kpiRoleMeta">Role: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Priority Skill Gaps</div>
+          <div class="kpi-value" id="kpiGaps">— Domains</div>
+          <div class="kpi-meta" id="kpiTopGap">Top Deficit: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">iGOT Courses</div>
+          <div class="kpi-value" id="kpiCourses">— Recommended</div>
+          <div class="kpi-meta">Aligned to Gap Vector (G<sub>i</sub>)</div>
+        </article>
+      </section>
+
+      <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- VIEW 1: Role & Diagnostics -->
+      <section id="view-diagnostics" class="view active">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>1. Learner Profile &amp; Statistical Role Selection</h2>
+              <p class="panel-desc">Select your operational statistical role to load target competency thresholds (C<sub>req,i</sub>) and criticality weights (w<sub>i</sub>).</p>
+            </div>
+            <div class="inline-form">
+              <select id="roleSelect" class="select-input" aria-label="Select statistical role"></select>
+              <button id="saveRoleBtn" class="btn btn-primary">Apply Role</button>
+            </div>
+          </div>
+          <div id="roleBenchmarksPreview" class="benchmark-chips"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Diagnostic Competency Assessment</h2>
+              <p class="panel-desc">Complete the 5-domain diagnostic check to compute observed proficiency (C<sub>obs,i</sub>) and refresh your skill gap profile.</p>
+            </div>
+          </div>
+          <form id="diagnosticForm" class="stack-md"></form>
+          <div class="panel-actions">
+            <button type="submit" form="diagnosticForm" class="btn btn-primary">Submit Diagnostic &amp; Compute Gaps</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Competency Gaps (Figure 7.1 layout) -->
+      <section id="view-gaps" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>2. Domain Competency Benchmark vs. Observed Score</h2>
+              <p class="panel-desc">Transparent deterministic gap calculation: G<sub>i</sub> = max(0, C<sub>req,i</sub> − C<sub>obs,i</sub>) and weighted index G<sub>overall</sub>.</p>
+            </div>
+            <div class="formula-pill" id="gapFormulaSummary">G<sub>overall</sub> = —</div>
+          </div>
+          <div id="gapBarsContainer" class="gap-bars"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Domain Breakdown &amp; Priority Ranking</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Competency Domain</th>
+                  <th>Target (C<sub>req,i</sub>)</th>
+                  <th>Observed (C<sub>obs,i</sub>)</th>
+                  <th>Gap (G<sub>i</sub>)</th>
+                  <th>Weight (w<sub>i</sub>)</th>
+                  <th>Severity (w<sub>i</sub>·G<sub>i</sub>)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="gapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: iGOT Pathways -->
+      <section id="view-igot" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>3. Personalized iGOT Karmayogi Training Recommendations</h2>
+              <p class="panel-desc">Modules ranked by weighted gap severity and difficulty fit. Marking a course completed updates domain proficiency in a closed loop.</p>
+            </div>
+          </div>
+          <div id="igotRecommendationsList" class="card-stack"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Completed iGOT Karmayogi Modules</h3>
+          <div id="igotCompletedList" class="card-stack"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Upload & MCQ Gen -->
+      <section id="view-upload" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>4. Learning Material Upload &amp; Automated MCQ Generator</h2>
+              <p class="panel-desc">Upload a text-based PDF or TXT statistical manual (&lt;10 MB) or load a sample manual to extract concepts and synthesize MCQs.</p>
+            </div>
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-label">Quick Demo Manuals:</span>
+            <div id="sampleButtons" class="sample-buttons"></div>
+          </div>
+
+          <form id="uploadForm" class="upload-grid">
+            <div class="form-field full-span">
+              <label for="materialFile">Upload Learning Document (.pdf, .txt, .md — max 10 MB)</label>
+              <input type="file" id="materialFile" accept=".pdf,.txt,.md,application/pdf,text/plain" class="file-input" />
+              <small id="fileStatusNote" class="hint-text">No file selected. You may also paste an excerpt below.</small>
+            </div>
+
+            <div class="form-field full-span">
+              <label for="rawTextInput">Or Paste Statistical Training Excerpt</label>
+              <textarea id="rawTextInput" rows="5" class="text-area" placeholder="Paste statistical definitions, survey guidelines, or manual paragraphs here..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="targetDomainSelect">Target Competency Domain</label>
+              <select id="targetDomainSelect" class="select-input"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="difficultySelect">Difficulty Tier</label>
+              <select id="difficultySelect" class="select-input">
+                <option value="Foundational">Foundational</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="questionCountSelect">Number of MCQs</label>
+              <select id="questionCountSelect" class="select-input">
+                <option value="3">3 MCQs</option>
+                <option value="5" selected>5 MCQs</option>
+                <option value="8">8 MCQs</option>
+                <option value="10">10 MCQs</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="topicFilterInput">Optional Topic Focus</label>
+              <input type="text" id="topicFilterInput" class="text-input" placeholder="e.g., stratified sampling, SDMX" />
+            </div>
+
+            <div class="full-span panel-actions">
+              <button type="submit" class="btn btn-primary" id="generateMcqBtn">Validate, Extract &amp; Generate MCQs</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="generationOutputPanel" class="panel hidden">
+          <div class="panel-header">
+            <div>
+              <h3 id="genQuizTitle">Generated MCQ Preview</h3>
+              <p class="panel-desc" id="genStatsSummary"></p>
+            </div>
+            <button id="attemptGeneratedBtn" class="btn btn-primary">Attempt Quiz Now →</button>
+          </div>
+          <div id="genConceptsChips" class="benchmark-chips"></div>
+          <div id="genMcqPreviewList" class="card-stack"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Practice Quizzes -->
+      <section id="view-quiz" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>5. Practice Quizzes &amp; Self-Assessment</h2>
+              <p class="panel-desc">Select any available or generated quiz. Responses are auto-graded with source-grounded explanations and update your readiness score.</p>
+            </div>
+            <select id="quizSelect" class="select-input" aria-label="Select quiz to attempt"></select>
+          </div>
+
+          <div id="activeQuizContainer" class="stack-md"></div>
+          <div id="quizResultContainer" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: Progress Analytics -->
+      <section id="view-analytics" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>6. Longitudinal Readiness &amp; Assessment Analytics</h2>
+              <p class="panel-desc">Tracks readiness score progression and quiz accuracy across repeated self-assessment sessions.</p>
+            </div>
+          </div>
+          <div id="readinessTrendChart" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Assessment Attempt Log (AssessmentResult)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Assessment / Quiz</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Readiness Snapshot</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: Admin & Benchmarks (RBAC Protected) -->
+      <section id="view-admin" class="view">
+        <div id="adminAccessDenied" class="panel hidden">
+          <h2>Access Restricted (RBAC)</h2>
+          <p class="panel-desc">Only users with the <strong>Training Admin</strong> role can inspect cohort analytics or edit institutional competency benchmarks. Switch to <em>Dr. Javed Miya (Training Admin)</em> in the top bar to test administrative workflows.</p>
+        </div>
+
+        <div id="adminWorkspace" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>7. Cohort Readiness Analytics (Training Admin)</h2>
+                <p class="panel-desc">Aggregated readiness index and top skill deficits across Official Statistical System learners.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Learner</th>
+                    <th>ID / Roll No.</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Readiness</th>
+                    <th>Top Priority Gap</th>
+                    <th>Attempts</th>
+                  </tr>
+                </thead>
+                <tbody id="cohortTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Role Competency Benchmark Calibration</h3>
+            <p class="panel-desc">Adjust target proficiency thresholds (C<sub>req,i</sub>) and criticality weights (w<sub>i</sub>) per statistical role.</p>
+            <div class="inline-form" style="margin-bottom: 14px;">
+              <select id="adminRoleSelect" class="select-input"></select>
+            </div>
+            <div id="adminBenchmarkRows" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

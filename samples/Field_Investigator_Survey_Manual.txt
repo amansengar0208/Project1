@@ -1,0 +1,16 @@
+FIELD INVESTIGATOR SURVEY MANUAL — OFFICIAL STATISTICAL SYSTEM
+
+1. Stratified Random Sampling in Household Surveys
+In stratified random sampling, the target population is partitioned into mutually exclusive, homogeneous subgroups (strata) prior to drawing independent random samples from each stratum to reduce sampling variance.
+Stratification ensures adequate representation across rural and urban administrative districts while improving precision of subgroup estimates.
+A sampling frame is a complete, non-overlapping list of all enumeration blocks or households eligible for selection during the survey round.
+
+2. Digital Survey Validation & CAPI Protocols
+Computer-Assisted Personal Interviewing (CAPI) is a digital data-collection methodology that enforces automated skip-logic and range checks during household interviews.
+Real-time edit checks validate numerical boundaries and cross-variable consistency to prevent structural discrepancies before schedule submission.
+Respondent verification requires matching household identifiers against the updated listing frame and recording interview timestamps for supervisor auditability.
+
+3. Data Governance & Confidentiality
+Statistical disclosure control refers to technical safeguards applied prior to microdata release to protect individual respondent confidentiality.
+Field investigators must never store unencrypted household identifiers on unauthorized personal devices.
+

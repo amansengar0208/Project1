@@ -1,0 +1,11 @@
+{
+  "name": "gyaan-setu",
+  "version": "1.0.0",
+  "description": "Gyaan-Setu: AI-Enabled Learning & Capacity-Building Platform for India's Official Statistical System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify.js"
+  }
+}
+

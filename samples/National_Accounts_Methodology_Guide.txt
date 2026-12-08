@@ -1,0 +1,16 @@
+NATIONAL ACCOUNTS & STATISTICAL METHODOLOGY GUIDE — MoSPI
+
+1. Macroeconomic Indicator Modeling & Time-Series
+Gross Domestic Product (GDP) measures the total monetary value of all final goods and services produced within a domestic economic territory during an accounting period.
+Seasonal adjustment is a statistical decomposition technique used to remove recurring intra-year calendar and weather effects to reveal underlying trend-cycle movements.
+Chain-linked volume indices update base-period expenditure weights annually to reduce substitution bias in long-term macroeconomic growth comparisons.
+
+2. Official Statistical Metadata & SDMX Standards
+SDMX (Statistical Data and Metadata eXchange) is an international technical standard that standardizes statistical data structures, code lists, and reference metadata exchange across institutions.
+Reference metadata defines the concepts, scope, classifications, and compilation methodology underlying published statistical tables.
+Harmonized classification codes ensure comparability across industrial, occupational, and regional datasets.
+
+3. Data Quality Assurance & Dissemination
+Imputation is a systematic statistical procedure used to assign plausible values for missing or inconsistent survey items using donor records or regression models.
+Revision policies require documenting preliminary versus final estimates transparently to maintain institutional trust in official statistics.
+

@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYAAN-SETU | AI Capacity-Building &amp; Competency Platform (OSS)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --navy: #1e3a8a;
+      --navy-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --radius: 8px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--subtle);
+      padding: 6px 8px 4px;
+    }
+
+    .nav-admin-divider {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg);
+    }
+
+    .nav-btn.active {
+      background: var(--navy-soft);
+      border-color: #bfdbfe;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .nav-step {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-step {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-note {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .kpi-meta {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .panel-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .select-input,
+    .text-input,
+    .text-area,
+    .file-input {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .text-area {
+      width: 100%;
+      resize: vertical;
+    }
+
+    .text-input {
+      width: 100%;
+    }
+
+    .inline-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .btn-teal:hover {
+      background: #115e59;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: #bfdbfe;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+
+    .badge-red {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
+    }
+
+    .formula-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .benchmark-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .gap-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gap-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gap-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gap-track {
+      position: relative;
+      height: 18px;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .gap-fill-observed {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: #1e293b;
+    }
+
+    .gap-fill-deficit {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #cbd5e1,
+        #cbd5e1 4px,
+        #f8fafc 4px,
+        #f8fafc 8px
+      );
+      border-left: 1px solid #1e293b;
+      border-right: 2px solid var(--amber);
+    }
+
+    .gap-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      vertical-align: -2px;
+      margin-right: 4px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    .stack-md {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .item-card-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .item-card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .item-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sample-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sample-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sample-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+
+    .question-stem {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .option-item:hover {
+      background: var(--bg);
+    }
+
+    .option-item.correct {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+    }
+
+    .option-item.incorrect {
+      background: var(--red-soft);
+      border-color: #fecaca;
+    }
+
+    .explanation-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      background: var(--bg);
+      border-left: 3px solid var(--navy);
+    }
+
+    .admin-bench-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .toast.error {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
+    }
+
+    .toast.success {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-bench-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">GS</div>
+      <div>
+        <h1 class="brand-title">GYAAN-SETU</h1>
+        <p class="brand-subtitle">AI Capacity-Building &amp; Competency Platform • Official Statistical System</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="profile-label" for="profileSelect">Active Profile</label>
+      <select id="profileSelect" class="select-input" aria-label="Select active learner or admin profile"></select>
+      <span id="roleBadge" class="badge badge-navy">Statistical Analyst</span>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Primary workflow navigation">
+      <div class="nav-group-label">Core Workflow</div>
+      <button class="nav-btn active" data-view="diagnostics">
+        <span class="nav-step">1</span> Role &amp; Diagnostics
+      </button>
+      <button class="nav-btn" data-view="gaps">
+        <span class="nav-step">2</span> Competency Gaps
+      </button>
+      <button class="nav-btn" data-view="igot">
+        <span class="nav-step">3</span> iGOT Pathways
+      </button>
+      <button class="nav-btn" data-view="upload">
+        <span class="nav-step">4</span> Upload &amp; MCQ Gen
+      </button>
+      <button class="nav-btn" data-view="quiz">
+        <span class="nav-step">5</span> Practice Quizzes
+      </button>
+      <button class="nav-btn" data-view="analytics">
+        <span class="nav-step">6</span> Progress Analytics
+      </button>
+
+      <div class="nav-group-label nav-admin-divider">Governance (RBAC)</div>
+      <button class="nav-btn" data-view="admin" id="adminNavBtn">
+        <span class="nav-step">7</span> Admin &amp; Benchmarks
+      </button>
+
+      <div class="sidebar-footer">
+        <p class="sidebar-note">
+          <strong>Aligned Ecosystem:</strong> iGOT Karmayogi &amp; MoSPI OSS Competency Schema
+        </p>
+        <button type="button" id="resetDemoBtn" class="btn btn-sm">Reset Demo Data</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <section class="kpi-grid" aria-label="Competency summary metrics">
+        <article class="kpi-card">
+          <div class="kpi-label">Readiness Index (S<sub>readiness</sub>)</div>
+          <div class="kpi-value" id="kpiReadiness">— / 100</div>
+          <div class="kpi-meta" id="kpiRoleMeta">Role: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Priority Skill Gaps</div>
+          <div class="kpi-value" id="kpiGaps">— Domains</div>
+          <div class="kpi-meta" id="kpiTopGap">Top Deficit: —</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">iGOT Courses</div>
+          <div class="kpi-value" id="kpiCourses">— Recommended</div>
+          <div class="kpi-meta">Aligned to Gap Vector (G<sub>i</sub>)</div>
+        </article>
+      </section>
+
+      <div id="toastBanner" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- VIEW 1: Role & Diagnostics -->
+      <section id="view-diagnostics" class="view active">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>1. Learner Profile &amp; Statistical Role Selection</h2>
+              <p class="panel-desc">Select your operational statistical role to load target competency thresholds (C<sub>req,i</sub>) and criticality weights (w<sub>i</sub>).</p>
+            </div>
+            <div class="inline-form">
+              <select id="roleSelect" class="select-input" aria-label="Select statistical role"></select>
+              <button id="saveRoleBtn" class="btn btn-primary">Apply Role</button>
+            </div>
+          </div>
+          <div id="roleBenchmarksPreview" class="benchmark-chips"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Diagnostic Competency Assessment</h2>
+              <p class="panel-desc">Complete the 5-domain diagnostic check to compute observed proficiency (C<sub>obs,i</sub>) and refresh your skill gap profile.</p>
+            </div>
+          </div>
+          <form id="diagnosticForm" class="stack-md"></form>
+          <div class="panel-actions">
+            <button type="submit" form="diagnosticForm" class="btn btn-primary">Submit Diagnostic &amp; Compute Gaps</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Competency Gaps -->
+      <section id="view-gaps" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>2. Domain Competency Benchmark vs. Observed Score</h2>
+              <p class="panel-desc">Transparent deterministic gap calculation: G<sub>i</sub> = max(0, C<sub>req,i</sub> − C<sub>obs,i</sub>) and weighted index G<sub>overall</sub>.</p>
+            </div>
+            <div class="formula-pill" id="gapFormulaSummary">G<sub>overall</sub> = —</div>
+          </div>
+          <div id="gapBarsContainer" class="gap-bars"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Domain Breakdown &amp; Priority Ranking</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Competency Domain</th>
+                  <th>Target (C<sub>req,i</sub>)</th>
+                  <th>Observed (C<sub>obs,i</sub>)</th>
+                  <th>Gap (G<sub>i</sub>)</th>
+                  <th>Weight (w<sub>i</sub>)</th>
+                  <th>Severity (w<sub>i</sub>·G<sub>i</sub>)</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="gapTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: iGOT Pathways -->
+      <section id="view-igot" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>3. Personalized iGOT Karmayogi Training Recommendations</h2>
+              <p class="panel-desc">Modules ranked by weighted gap severity and difficulty fit. Marking a course completed updates domain proficiency in a closed loop.</p>
+            </div>
+          </div>
+          <div id="igotRecommendationsList" class="card-stack"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Completed iGOT Karmayogi Modules</h3>
+          <div id="igotCompletedList" class="card-stack"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Upload & MCQ Gen -->
+      <section id="view-upload" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>4. Learning Material Upload &amp; Automated MCQ Generator</h2>
+              <p class="panel-desc">Upload a text-based PDF or TXT statistical manual (&lt;10 MB) or load a sample manual to extract concepts and synthesize MCQs.</p>
+            </div>
+          </div>
+
+          <div class="sample-bar">
+            <span class="sample-label">Quick Demo Manuals:</span>
+            <div id="sampleButtons" class="sample-buttons"></div>
+          </div>
+
+          <form id="uploadForm" class="upload-grid">
+            <div class="form-field full-span">
+              <label for="materialFile">Upload Learning Document (.pdf, .txt, .md — max 10 MB)</label>
+              <input type="file" id="materialFile" accept=".pdf,.txt,.md,application/pdf,text/plain" class="file-input" />
+              <small id="fileStatusNote" class="hint-text">No file selected. You may also paste an excerpt below.</small>
+            </div>
+
+            <div class="form-field full-span">
+              <label for="rawTextInput">Or Paste Statistical Training Excerpt</label>
+              <textarea id="rawTextInput" rows="5" class="text-area" placeholder="Paste statistical definitions, survey guidelines, or manual paragraphs here..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="targetDomainSelect">Target Competency Domain</label>
+              <select id="targetDomainSelect" class="select-input"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="difficultySelect">Difficulty Tier</label>
+              <select id="difficultySelect" class="select-input">
+                <option value="Foundational">Foundational</option>
+                <option value="Intermediate" selected>Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="questionCountSelect">Number of MCQs</label>
+              <select id="questionCountSelect" class="select-input">
+                <option value="3">3 MCQs</option>
+                <option value="5" selected>5 MCQs</option>
+                <option value="8">8 MCQs</option>
+                <option value="10">10 MCQs</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="topicFilterInput">Optional Topic Focus</label>
+              <input type="text" id="topicFilterInput" class="text-input" placeholder="e.g., stratified sampling, SDMX" />
+            </div>
+
+            <div class="full-span panel-actions">
+              <button type="submit" class="btn btn-primary" id="generateMcqBtn">Validate, Extract &amp; Generate MCQs</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="generationOutputPanel" class="panel hidden">
+          <div class="panel-header">
+            <div>
+              <h3 id="genQuizTitle">Generated MCQ Preview</h3>
+              <p class="panel-desc" id="genStatsSummary"></p>
+            </div>
+            <button id="attemptGeneratedBtn" class="btn btn-primary">Attempt Quiz Now →</button>
+          </div>
+          <div id="genConceptsChips" class="benchmark-chips"></div>
+          <div id="genMcqPreviewList" class="card-stack"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: Practice Quizzes -->
+      <section id="view-quiz" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>5. Practice Quizzes &amp; Self-Assessment</h2>
+              <p class="panel-desc">Select any available or generated quiz. Responses are auto-graded with source-grounded explanations and update your readiness score.</p>
+            </div>
+            <select id="quizSelect" class="select-input" aria-label="Select quiz to attempt"></select>
+          </div>
+
+          <div id="activeQuizContainer" class="stack-md"></div>
+          <div id="quizResultContainer" class="hidden"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: Progress Analytics -->
+      <section id="view-analytics" class="view">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>6. Longitudinal Readiness &amp; Assessment Analytics</h2>
+              <p class="panel-desc">Tracks readiness score progression and quiz accuracy across repeated self-assessment sessions.</p>
+            </div>
+          </div>
+          <div id="readinessTrendChart" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Assessment Attempt Log (AssessmentResult)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Assessment / Quiz</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Readiness Snapshot</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: Admin & Benchmarks (RBAC Protected) -->
+      <section id="view-admin" class="view">
+        <div id="adminAccessDenied" class="panel hidden">
+          <h2>Access Restricted (RBAC)</h2>
+          <p class="panel-desc">Only users with the <strong>Training Admin</strong> role can inspect cohort analytics or edit institutional competency benchmarks. Switch to <em>Dr. Javed Miya (Training Admin)</em> in the top bar to test administrative workflows.</p>
+        </div>
+
+        <div id="adminWorkspace" class="hidden">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>7. Cohort Readiness Analytics (Training Admin)</h2>
+                <p class="panel-desc">Aggregated readiness index and top skill deficits across Official Statistical System learners.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Learner</th>
+                    <th>ID / Roll No.</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Readiness</th>
+                    <th>Top Priority Gap</th>
+                    <th>Attempts</th>
+                  </tr>
+                </thead>
+                <tbody id="cohortTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Role Competency Benchmark Calibration</h3>
+            <p class="panel-desc">Adjust target proficiency thresholds (C<sub>req,i</sub>) and criticality weights (w<sub>i</sub>) per statistical role.</p>
+            <div class="inline-form" style="margin-bottom: 14px;">
+              <select id="adminRoleSelect" class="select-input"></select>
+            </div>
+            <div id="adminBenchmarkRows" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gyaan_setu_db_v1';
+      let memoryDbFallback = null;
+
+      const SAMPLE_MANUALS = {
+        'Field_Investigator_Survey_Manual.txt': `FIELD INVESTIGATOR SURVEY MANUAL — OFFICIAL STATISTICAL SYSTEM
+
+1. Stratified Random Sampling in Household Surveys
+In stratified random sampling, the target population is partitioned into mutually exclusive, homogeneous subgroups (strata) prior to drawing independent random samples from each stratum to reduce sampling variance.
+Stratification ensures adequate representation across rural and urban administrative districts while improving precision of subgroup estimates.
+A sampling frame is a complete, non-overlapping list of all enumeration blocks or households eligible for selection during the survey round.
+
+2. Digital Survey Validation & CAPI Protocols
+Computer-Assisted Personal Interviewing (CAPI) is a digital data-collection methodology that enforces automated skip-logic and range checks during household interviews.
+Real-time edit checks validate numerical boundaries and cross-variable consistency to prevent structural discrepancies before schedule submission.
+Respondent verification requires matching household identifiers against the updated listing frame and recording interview timestamps for supervisor auditability.
+
+3. Data Governance & Confidentiality
+Statistical disclosure control refers to technical safeguards applied prior to microdata release to protect individual respondent confidentiality.
+Field investigators must never store unencrypted household identifiers on unauthorized personal devices.`,
+
+        'National_Accounts_Methodology_Guide.txt': `NATIONAL ACCOUNTS & STATISTICAL METHODOLOGY GUIDE — MoSPI
+
+1. Macroeconomic Indicator Modeling & Time-Series
+Gross Domestic Product (GDP) measures the total monetary value of all final goods and services produced within a domestic economic territory during an accounting period.
+Seasonal adjustment is a statistical decomposition technique used to remove recurring intra-year calendar and weather effects to reveal underlying trend-cycle movements.
+Chain-linked volume indices update base-period expenditure weights annually to reduce substitution bias in long-term macroeconomic growth comparisons.
+
+2. Official Statistical Metadata & SDMX Standards
+SDMX (Statistical Data and Metadata eXchange) is an international technical standard that standardizes statistical data structures, code lists, and reference metadata exchange across institutions.
+Reference metadata defines the concepts, scope, classifications, and compilation methodology underlying published statistical tables.
+Harmonized classification codes ensure comparability across industrial, occupational, and regional datasets.
+
+3. Data Quality Assurance & Dissemination
+Imputation is a systematic statistical procedure used to assign plausible values for missing or inconsistent survey items using donor records or regression models.
+Revision policies require documenting preliminary versus final estimates transparently to maintain institutional trust in official statistics.`,
+
+        'National_Statistical_Standards_Sample.txt': `OFFICIAL STATISTICAL STANDARDS AND SAMPLING GUIDELINES
+
+In stratified random sampling, the target population is partitioned into mutually exclusive homogeneous strata prior to drawing independent random samples from each stratum to reduce sampling variance.
+SDMX is an international technical standard that standardizes statistical data structures, code lists, and metadata exchange across agencies.
+Computer-Assisted Personal Interviewing (CAPI) is a digital survey method that enforces real-time range and consistency validation checks during field data capture.
+Statistical disclosure control refers to anonymization safeguards applied prior to releasing household microdata to protect respondent confidentiality.
+Imputation is a systematic statistical technique used to assign plausible values for missing or inconsistent survey items.`
+      };
+
+      function createInitialData() {
+        return {
+          users: [
+            {
+              user_id: 'u_analyst',
+              full_name: 'Aman Prakash Singh',
+              employee_or_roll_id: '2500970130018',
+              role_title: 'Statistical Analyst',
+              access_role: 'learner',
+              department: 'National Accounts & Macroeconomic Division',
+              email: 'aman.analyst@oss.gov.in',
+              created_at: '2026-11-10T09:00:00Z',
+              observed_scores: {
+                dom_sampling: 0.75,
+                dom_metadata: 0.50,
+                dom_validation: 0.63,
+                dom_governance: 0.65,
+                dom_tools: 0.78
+              },
+              completed_courses: ['igot_105']
+            },
+            {
+              user_id: 'u_field',
+              full_name: 'Anjna Rajput',
+              employee_or_roll_id: '2500970130025',
+              role_title: 'Field Survey Officer',
+              access_role: 'learner',
+              department: 'Field Operations & Household Surveys',
+              email: 'anjna.field@oss.gov.in',
+              created_at: '2026-11-12T10:30:00Z',
+              observed_scores: {
+                dom_sampling: 0.78,
+                dom_metadata: 0.62,
+                dom_validation: 0.52,
+                dom_governance: 0.70,
+                dom_tools: 0.55
+              },
+              completed_courses: []
+            },
+            {
+              user_id: 'u_officer',
+              full_name: 'Abhineet Chaubey',
+              employee_or_roll_id: '2500970130006',
+              role_title: 'Statistical Officer',
+              access_role: 'learner',
+              department: 'State Directorate of Economics & Statistics',
+              email: 'abhineet.officer@oss.gov.in',
+              created_at: '2026-11-15T11:15:00Z',
+              observed_scores: {
+                dom_sampling: 0.58,
+                dom_metadata: 0.64,
+                dom_validation: 0.72,
+                dom_governance: 0.60,
+                dom_tools: 0.68
+              },
+              completed_courses: []
+            },
+            {
+              user_id: 'u_admin',
+              full_name: 'Dr. Javed Miya',
+              employee_or_roll_id: 'FAC-IT-01',
+              role_title: 'Training Admin',
+              access_role: 'admin',
+              department: 'MoSPI / Capacity Building Oversight',
+              email: 'admin@oss.gov.in',
+              created_at: '2026-11-01T08:00:00Z',
+              observed_scores: {
+                dom_sampling: 0.92,
+                dom_metadata: 0.90,
+                dom_validation: 0.91,
+                dom_governance: 0.94,
+                dom_tools: 0.89
+              },
+              completed_courses: ['igot_101', 'igot_102', 'igot_103']
+            }
+          ],
+          domains: [
+            {
+              competency_id: 'dom_sampling',
+              domain_name: 'Sampling Design',
+              category: 'Statistical Methodology',
+              target_role: 'All OSS Roles',
+              benchmark_score: 0.85,
+              weight: 1.0,
+              description: 'Stratified random sampling, cluster frames, sample size determination, and variance estimation.'
+            },
+            {
+              competency_id: 'dom_metadata',
+              domain_name: 'Metadata Standards',
+              category: 'Data Interoperability',
+              target_role: 'All OSS Roles',
+              benchmark_score: 0.80,
+              weight: 1.15,
+              description: 'Official statistical metadata frameworks, SDMX exchange standards, and classification codes.'
+            },
+            {
+              competency_id: 'dom_validation',
+              domain_name: 'Survey Validation',
+              category: 'Data Quality',
+              target_role: 'All OSS Roles',
+              benchmark_score: 0.85,
+              weight: 1.05,
+              description: 'Digital survey validation rules, outlier screening, imputation checks, and field audit controls.'
+            },
+            {
+              competency_id: 'dom_governance',
+              domain_name: 'Data Governance',
+              category: 'Ethics & Compliance',
+              target_role: 'All OSS Roles',
+              benchmark_score: 0.75,
+              weight: 0.95,
+              description: 'Respondent confidentiality, microdata anonymization, institutional sharing policies, and compliance.'
+            },
+            {
+              competency_id: 'dom_tools',
+              domain_name: 'Statistical Tools',
+              category: 'Digital & Analytical',
+              target_role: 'All OSS Roles',
+              benchmark_score: 0.80,
+              weight: 0.85,
+              description: 'CAPI mobile survey instrumentation, time-series modeling, and automated tabulation workflows.'
+            }
+          ],
+          roleBenchmarks: {
+            'Statistical Analyst': {
+              dom_sampling: { benchmark_score: 0.85, weight: 1.0 },
+              dom_metadata: { benchmark_score: 0.80, weight: 1.15 },
+              dom_validation: { benchmark_score: 0.85, weight: 1.05 },
+              dom_governance: { benchmark_score: 0.75, weight: 0.95 },
+              dom_tools: { benchmark_score: 0.80, weight: 0.85 }
+            },
+            'Field Survey Officer': {
+              dom_sampling: { benchmark_score: 0.80, weight: 1.1 },
+              dom_metadata: { benchmark_score: 0.70, weight: 0.8 },
+              dom_validation: { benchmark_score: 0.85, weight: 1.25 },
+              dom_governance: { benchmark_score: 0.75, weight: 0.95 },
+              dom_tools: { benchmark_score: 0.80, weight: 1.1 }
+            },
+            'Statistical Officer': {
+              dom_sampling: { benchmark_score: 0.85, weight: 1.2 },
+              dom_metadata: { benchmark_score: 0.80, weight: 1.0 },
+              dom_validation: { benchmark_score: 0.80, weight: 1.0 },
+              dom_governance: { benchmark_score: 0.80, weight: 1.05 },
+              dom_tools: { benchmark_score: 0.75, weight: 0.85 }
+            },
+            'Training Admin': {
+              dom_sampling: { benchmark_score: 0.85, weight: 1.0 },
+              dom_metadata: { benchmark_score: 0.85, weight: 1.0 },
+              dom_validation: { benchmark_score: 0.85, weight: 1.0 },
+              dom_governance: { benchmark_score: 0.85, weight: 1.0 },
+              dom_tools: { benchmark_score: 0.85, weight: 1.0 }
+            }
+          },
+          courses: [
+            {
+              course_id: 'igot_101',
+              competency_id: 'dom_metadata',
+              course_title: 'Official Statistical Metadata & SDMX Standards',
+              provider: 'iGOT Karmayogi • MoSPI',
+              difficulty_level: 'Intermediate',
+              duration_hours: 4.5,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_102',
+              competency_id: 'dom_validation',
+              course_title: 'Digital Data Quality Assurance & Survey Validation',
+              provider: 'iGOT Karmayogi • NSSTA',
+              difficulty_level: 'Intermediate',
+              duration_hours: 5.0,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_103',
+              competency_id: 'dom_sampling',
+              course_title: 'Advanced Survey Sampling & Variance Estimation',
+              provider: 'iGOT Karmayogi • ISI / MoSPI',
+              difficulty_level: 'Intermediate',
+              duration_hours: 6.0,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_104',
+              competency_id: 'dom_governance',
+              course_title: 'Data Privacy & Confidentiality Governance',
+              provider: 'iGOT Karmayogi • MeitY / MoSPI',
+              difficulty_level: 'Foundational',
+              duration_hours: 3.0,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_105',
+              competency_id: 'dom_tools',
+              course_title: 'Time-Series & Macroeconomic Indicator Modeling',
+              provider: 'iGOT Karmayogi • NSSTA',
+              difficulty_level: 'Advanced',
+              duration_hours: 5.5,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_106',
+              competency_id: 'dom_tools',
+              course_title: 'Mobile Survey Instrumentation (CAPI) for Field Investigators',
+              provider: 'iGOT Karmayogi • NSSO',
+              difficulty_level: 'Foundational',
+              duration_hours: 3.5,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_107',
+              competency_id: 'dom_metadata',
+              course_title: 'National Classification Codes & Reference Metadata',
+              provider: 'iGOT Karmayogi • MoSPI',
+              difficulty_level: 'Foundational',
+              duration_hours: 2.5,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            },
+            {
+              course_id: 'igot_108',
+              competency_id: 'dom_sampling',
+              course_title: 'Sampling Frame Maintenance & Household Enumeration Protocols',
+              provider: 'iGOT Karmayogi • NSSO',
+              difficulty_level: 'Foundational',
+              duration_hours: 4.0,
+              ecosystem_url: 'https://igotkarmayogi.gov.in/'
+            }
+          ],
+          materials: [
+            {
+              material_id: 'mat_sample_1',
+              uploaded_by: 'u_analyst',
+              file_name: 'National_Statistical_Standards_Manual.txt',
+              file_type: 'TEXT',
+              competency_id: 'dom_sampling',
+              extracted_text_summary:
+                'Covers stratified random sampling, sampling variance reduction, SDMX metadata schemas, digital survey validation rules, and official confidentiality governance.',
+              upload_timestamp: '2026-12-01T10:15:00Z'
+            }
+          ],
+          quizzes: [
+            {
+              quiz_id: 'quiz_sample_1',
+              material_id: 'mat_sample_1',
+              competency_id: 'dom_sampling',
+              quiz_title: 'National Statistical Standards & Sampling Check',
+              difficulty_level: 'Intermediate',
+              total_questions: 4,
+              status: 'Published',
+              created_at: '2026-12-01T10:16:00Z'
+            }
+          ],
+          mcqItems: [
+            {
+              question_id: 'q_1',
+              quiz_id: 'quiz_sample_1',
+              question_stem:
+                'What is the primary methodological purpose of partitioning a population into homogeneous strata before drawing samples in stratified random sampling?',
+              option_a: 'To eliminate the need for a sampling frame across all administrative regions.',
+              option_b: 'To reduce overall sampling variance and improve precision of subgroup estimates.',
+              option_c: 'To ensure every cluster has identical physical boundaries regardless of population size.',
+              option_d: 'To replace probability-based selection with convenience-based field enumeration.',
+              correct_option: 'B',
+              explanation:
+                'Correct Answer: Option B. Grouping homogeneous units into strata reduces within-stratum variability, thereby lowering overall sampling variance compared to simple random sampling of equal size.'
+            },
+            {
+              question_id: 'q_2',
+              quiz_id: 'quiz_sample_1',
+              question_stem:
+                'Which international standard provides the structural framework for exchanging official statistical data and reference metadata across agencies?',
+              option_a: 'SDMX (Statistical Data and Metadata eXchange).',
+              option_b: 'Unstructured comma-separated spreadsheet dumps without schemas.',
+              option_c: 'Ad-hoc regional enumeration notes without classification codes.',
+              option_d: 'Proprietary single-user desktop database locks.',
+              correct_option: 'A',
+              explanation:
+                'Correct Answer: Option A. SDMX standardizes statistical data structures, code lists, and metadata exchange across national and international agencies.'
+            },
+            {
+              question_id: 'q_3',
+              quiz_id: 'quiz_sample_1',
+              question_stem:
+                'During CAPI-based household survey validation, why are automated range and consistency checks enforced at the point of data capture?',
+              option_a: 'To increase manual post-survey coding delays at state directorates.',
+              option_b: 'To detect logical discrepancies and out-of-range entries immediately during field enumeration.',
+              option_c: 'To remove interviewer identifiers from audit trails permanently.',
+              option_d: 'To convert probability weights into unweighted raw counts.',
+              correct_option: 'B',
+              explanation:
+                'Correct Answer: Option B. Real-time CAPI edit checks catch implausible responses or routing violations while the investigator is still with the respondent.'
+            },
+            {
+              question_id: 'q_4',
+              quiz_id: 'quiz_sample_1',
+              question_stem:
+                'Under Official Statistical System data governance principles, what must occur prior to releasing household microdata for external research?',
+              option_a: 'Publishing direct respondent names and street addresses for transparency.',
+              option_b: 'Applying statistical disclosure control and anonymization to protect respondent confidentiality.',
+              option_c: 'Deleting all metadata definitions and survey questionnaires.',
+              option_d: 'Replacing sample weights with arbitrary constants.',
+              correct_option: 'B',
+              explanation:
+                'Correct Answer: Option B. Microdata dissemination requires formal anonymization and disclosure control so individual respondents cannot be re-identified.'
+            }
+          ],
+          diagnosticBank: [
+            {
+              diag_id: 'diag_1',
+              competency_id: 'dom_sampling',
+              question: 'When population units vary widely across regions, which technique lowers sampling variance most effectively?',
+              options: [
+                'Stratified random sampling using homogeneous strata',
+                'Convenience sampling at district headquarters',
+                'Single-stage judgmental selection',
+                'Unweighted snow-ball enumeration'
+              ],
+              correct_index: 0
+            },
+            {
+              diag_id: 'diag_2',
+              competency_id: 'dom_metadata',
+              question: 'Which framework standardizes code lists, Data Structure Definitions (DSDs), and official metadata exchange?',
+              options: [
+                'SDMX (Statistical Data and Metadata eXchange)',
+                'Unindexed PDF circulars',
+                'Local spreadsheet formatting',
+                'Manual register numbering'
+              ],
+              correct_index: 0
+            },
+            {
+              diag_id: 'diag_3',
+              competency_id: 'dom_validation',
+              question: 'What is the main advantage of real-time skip-logic and range validation in digital survey instruments?',
+              options: [
+                'Prevents invalid responses and structural inconsistencies at data entry',
+                'Eliminates the need for supervisor review',
+                'Removes the requirement for sampling frames',
+                'Increases non-response imputation bias'
+              ],
+              correct_index: 0
+            },
+            {
+              diag_id: 'diag_4',
+              competency_id: 'dom_governance',
+              question: 'Which principle governs the release of unit-level survey microdata to external researchers?',
+              options: [
+                'Statistical disclosure control and respondent anonymization',
+                'Publishing raw personal identifiers for auditability',
+                'Sharing unencrypted field backups over public links',
+                'Omitting consent metadata from survey schedules'
+              ],
+              correct_index: 0
+            },
+            {
+              diag_id: 'diag_5',
+              competency_id: 'dom_tools',
+              question: 'In macroeconomic time-series reporting, why is seasonal adjustment applied to monthly indicators?',
+              options: [
+                'To separate underlying trend-cycle movements from recurring calendar/seasonal effects',
+                'To inflate year-over-year growth rates artificially',
+                'To replace index weights with constant integers',
+                'To discard baseline reference periods'
+              ],
+              correct_index: 0
+            }
+          ],
+          assessmentResults: [
+            {
+              result_id: 'res_init_1',
+              user_id: 'u_analyst',
+              quiz_id: 'quiz_sample_1',
+              quiz_title: 'Baseline Diagnostic Check',
+              competency_id: 'dom_sampling',
+              score_obtained: 3,
+              max_score: 4,
+              accuracy_pct: 75.0,
+              readiness_snapshot: 79.4,
+              completed_at: '2026-11-20T14:20:00Z'
+            },
+            {
+              result_id: 'res_init_2',
+              user_id: 'u_analyst',
+              quiz_id: 'quiz_sample_1',
+              quiz_title: 'National Statistical Standards & Sampling Check',
+              competency_id: 'dom_sampling',
+              score_obtained: 4,
+              max_score: 5,
+              accuracy_pct: 80.0,
+              readiness_snapshot: 84.2,
+              completed_at: '2026-12-02T16:10:00Z'
+            }
+          ]
+        };
+      }
+
+      function readDb() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            memoryDbFallback = JSON.parse(raw);
+            return memoryDbFallback;
+          }
+        } catch {
+          if (memoryDbFallback) return memoryDbFallback;
+        }
+        const initial = createInitialData();
+        writeDb(initial);
+        return initial;
+      }
+
+      function writeDb(db) {
+        memoryDbFallback = db;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch {
+          // In-memory fallback already updated
+        }
+      }
+
+      function round3(n) {
+        return Math.round(n * 1000) / 1000;
+      }
+
+      function round1(n) {
+        return Math.round(n * 10) / 10;
+      }
+
+      function computeCompetencyGaps(domains, observedScores = {}) {
+        let weightedGapSum = 0;
+        let weightSum = 0;
+
+        const rawGaps = domains.map((domain) => {
+          const cReq = Number(domain.benchmark_score);
+          const weight = Number(domain.weight || 1.0);
+          const rawObs = observedScores[domain.competency_id];
+          const cObs =
+            rawObs === undefined || rawObs === null ? 0.5 : Math.max(0, Math.min(1, Number(rawObs)));
+
+          const gapValue = round3(Math.max(0, cReq - cObs));
+          const weightedSeverity = round3(weight * gapValue);
+
+          weightedGapSum += weight * gapValue;
+          weightSum += weight;
+
+          return {
+            competency_id: domain.competency_id,
+            domain_name: domain.domain_name,
+            category: domain.category,
+            description: domain.description,
+            c_req: round3(cReq),
+            c_obs: round3(cObs),
+            weight: round3(weight),
+            gap_value: gapValue,
+            weighted_severity: weightedSeverity,
+            status: gapValue > 0 ? 'Gap Detected' : 'Proficient'
+          };
+        });
+
+        const sorted = [...rawGaps].sort((a, b) => {
+          if (b.weighted_severity !== a.weighted_severity) {
+            return b.weighted_severity - a.weighted_severity;
+          }
+          return b.gap_value - a.gap_value;
+        });
+
+        let rank = 1;
+        const domainGaps = sorted.map((item) => ({
+          ...item,
+          priority_rank: item.gap_value > 0 ? rank++ : null
+        }));
+
+        const gOverall = weightSum > 0 ? round3(weightedGapSum / weightSum) : 0;
+        const sReadiness = round1(100 * (1 - gOverall));
+        const priorityGapCount = domainGaps.filter((d) => d.gap_value > 0).length;
+
+        return { domainGaps, gOverall, sReadiness, priorityGapCount };
+      }
+
+      function recommendIGOTCourses(domainGaps, courses, completedCourseIds = []) {
+        const completedSet = new Set(completedCourseIds);
+        const gapByDomain = new Map(domainGaps.map((g) => [g.competency_id, g]));
+
+        return courses
+          .filter((course) => !completedSet.has(course.course_id))
+          .map((course) => {
+            const domainGap = gapByDomain.get(course.competency_id);
+            if (!domainGap) return null;
+
+            let difficultyFit = 0.85;
+            if (domainGap.gap_value >= 0.2 && course.difficulty_level === 'Intermediate') difficultyFit = 1.0;
+            else if (domainGap.gap_value >= 0.25 && course.difficulty_level === 'Foundational') difficultyFit = 1.0;
+            else if (domainGap.gap_value > 0 && domainGap.gap_value < 0.15 && course.difficulty_level === 'Advanced')
+              difficultyFit = 0.95;
+            else if (domainGap.gap_value === 0 && course.difficulty_level === 'Advanced') difficultyFit = 0.6;
+
+            const baseSignal = domainGap.gap_value > 0 ? domainGap.weighted_severity : 0.02;
+            const rScore = round1(baseSignal * difficultyFit * 100);
+
+            return {
+              ...course,
+              domain_name: domainGap.domain_name,
+              gap_value: domainGap.gap_value,
+              priority_rank: domainGap.priority_rank,
+              weighted_severity: domainGap.weighted_severity,
+              r_score: rScore,
+              recommendation_type: domainGap.gap_value > 0 ? 'Targeted Remediation' : 'Advanced Enrichment'
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => {
+            if (b.gap_value > 0 && a.gap_value === 0) return 1;
+            if (a.gap_value > 0 && b.gap_value === 0) return -1;
+            return b.r_score - a.r_score;
+          });
+      }
+
+      const MAX_FILE_BYTES = 10 * 1024 * 1024;
+      const ALLOWED_EXTENSIONS = new Set(['.pdf', '.txt', '.md']);
+      const ALLOWED_MIMES = new Set([
+        'application/pdf',
+        'text/plain',
+        'text/markdown',
+        'application/octet-stream'
+      ]);
+
+      const OSS_DISTRACTOR_POOL = [
+        'Eliminates the need for a formal sampling frame across administrative regions.',
+        'Replaces probability-based selection with convenience-based field enumeration.',
+        'Ensures every cluster maintains identical physical boundaries regardless of population size.',
+        'Aggregates raw household schedules without metadata validation or consistency checks.',
+        'Bypasses variance estimation by assuming zero non-response across all strata.',
+        'Restricts survey dissemination strictly to unstandardized local spreadsheets.',
+        'Substitutes seasonal adjustment models with uncalibrated arithmetic averages.',
+        'Removes respondent confidentiality safeguards prior to microdata anonymization.',
+        'Prioritizes ad-hoc manual tabulation over SDMX-compliant data exchange schemas.',
+        'Applies uniform weighting factors without accounting for unequal selection probabilities.',
+        'Omits frame coverage verification before deploying field investigators.',
+        'Treats preliminary provisional estimates as audited final national accounts.'
+      ];
+
+      function unescapePdfString(str) {
+        return str
+          .replace(/\\n/g, '\n')
+          .replace(/\\r/g, ' ')
+          .replace(/\\t/g, ' ')
+          .replace(/\\\(/g, '(')
+          .replace(/\\\)/g, ')')
+          .replace(/\\\\/g, '\\')
+          .replace(/\\([0-7]{1,3})/g, (_, oct) => String.fromCharCode(parseInt(oct, 8)));
+      }
+
+      function extractPdfTextOperators(content) {
+        const pieces = [];
+        const btEtRegex = /BT([\s\S]*?)ET/g;
+        let block;
+        while ((block = btEtRegex.exec(content)) !== null) {
+          const body = block[1];
+          const tjRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+          let m;
+          while ((m = tjRegex.exec(body)) !== null) {
+            pieces.push(unescapePdfString(m[1]));
+          }
+          const tjArrayRegex = /\[([\s\S]*?)\]\s*TJ/g;
+          let arr;
+          while ((arr = tjArrayRegex.exec(body)) !== null) {
+            const innerStrRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+            let inner;
+            const lineParts = [];
+            while ((inner = innerStrRegex.exec(arr[1])) !== null) {
+              lineParts.push(unescapePdfString(inner[1]));
+            }
+            if (lineParts.length) pieces.push(lineParts.join(''));
+          }
+          pieces.push('\n');
+        }
+        return pieces.join(' ').replace(/[ \t]+\n/g, '\n');
+      }
+
+      async function inflateDeflateBytes(uint8Slice) {
+        if (typeof DecompressionStream === 'undefined') {
+          throw new Error('Browser DecompressionStream is unavailable for compressed PDF streams.');
+        }
+        const stream = new Blob([uint8Slice]).stream().pipeThrough(new DecompressionStream('deflate'));
+        const ab = await new Response(stream).arrayBuffer();
+        return new TextDecoder('latin1').decode(new Uint8Array(ab));
+      }
+
+      async function extractTextFromPdfArrayBuffer(arrayBuffer) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const header = new TextDecoder('latin1').decode(bytes.slice(0, 8));
+        if (!header.startsWith('%PDF-')) {
+          throw new Error('Corrupt or invalid PDF signature: file does not begin with %PDF- header.');
+        }
+
+        const raw = new TextDecoder('latin1').decode(bytes);
+        const textChunks = [];
+        const streamRegex = /<<([\s\S]*?)>>\s*stream\r?\n([\s\S]*?)\r?\nendstream/g;
+        let match;
+
+        while ((match = streamRegex.exec(raw)) !== null) {
+          const dict = match[1];
+          const streamData = match[2];
+          let decoded = streamData;
+
+          if (/\/FlateDecode\b/.test(dict)) {
+            try {
+              const streamStart = match.index + match[0].indexOf('stream');
+              const nlOffset = raw[streamStart + 6] === '\r' ? 8 : 7;
+              const startByte = streamStart + nlOffset;
+              const endByte = startByte + streamData.length;
+              decoded = await inflateDeflateBytes(bytes.slice(startByte, endByte));
+            } catch {
+              continue;
+            }
+          }
+
+          const extracted = extractPdfTextOperators(decoded);
+          if (extracted) textChunks.push(extracted);
+        }
+
+        if (textChunks.length === 0) {
+          const direct = extractPdfTextOperators(raw);
+          if (direct) textChunks.push(direct);
+        }
+
+        return textChunks.join('\n');
+      }
+
+      function cleanExtractedText(text) {
+        return String(text || '')
+          .replace(/\r\n/g, '\n')
+          .replace(/^\s*(page\s*\d+(\s*of\s*\d+)?|\d+)\s*$/gim, '')
+          .replace(/[^\x20-\x7E\n]/g, ' ')
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+      }
+
+      function segmentTopicalPassages(cleanedText) {
+        const rawParas = cleanedText
+          .split(/\n{2,}/)
+          .map((p) => p.replace(/\n/g, ' ').trim())
+          .filter((p) => p.length >= 40);
+
+        if (rawParas.length > 0) return rawParas;
+
+        const sentences = cleanedText.match(/[^.!?]+[.!?]+/g) || [cleanedText];
+        const chunks = [];
+        for (let i = 0; i < sentences.length; i += 3) {
+          const chunk = sentences.slice(i, i + 3).join(' ').trim();
+          if (chunk.length >= 30) chunks.push(chunk);
+        }
+        return chunks;
+      }
+
+      function extractKeyConcepts(cleanedText) {
+        const sentences = cleanedText.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]+/g) || [];
+        const concepts = new Set();
+        const defRegex =
+          /\b([A-Z][a-zA-Z0-9\-\s]{2,40}|[a-z][a-zA-Z\-]{3,28}(?:\s+[a-z][a-zA-Z\-]{2,20}){0,3})\s+(?:is defined as|is|refers to|denotes|means|comprises)\b/g;
+
+        for (const s of sentences) {
+          let m;
+          while ((m = defRegex.exec(s)) !== null) {
+            const term = m[1].trim().replace(/^(The|A|An|In)\s+/i, '');
+            if (term.length >= 4 && term.split(' ').length <= 5) {
+              concepts.add(term);
+            }
+          }
+        }
+
+        if (concepts.size < 4) {
+          const caps = cleanedText.match(/\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){0,2}\b/g) || [];
+          for (const c of caps) {
+            if (c.length >= 5) concepts.add(c);
+            if (concepts.size >= 12) break;
+          }
+        }
+
+        return Array.from(concepts).slice(0, 15);
+      }
+
+      async function validateAndExtractMaterial({ fileName, mimeType, fileObject, rawText }) {
+        const safeName = String(fileName || 'uploaded_manual.txt').trim();
+        const extMatch = safeName.toLowerCase().match(/\.[a-z0-9]+$/);
+        const ext = extMatch ? extMatch[0] : '';
+
+        if (!ALLOWED_EXTENSIONS.has(ext) && !rawText) {
+          return {
+            ok: false,
+            error: `Unsupported file type "${ext || 'unknown'}". Only text-based .pdf, .txt, or .md files under 10 MB are accepted.`
+          };
+        }
+
+        if (mimeType && !ALLOWED_MIMES.has(mimeType) && !mimeType.startsWith('text/')) {
+          return {
+            ok: false,
+            error: `Rejected MIME type "${mimeType}". Please upload a valid PDF or UTF-8 text learning manual.`
+          };
+        }
+
+        let extracted = '';
+        let fileType = ext === '.pdf' ? 'PDF' : 'TEXT';
+
+        if (fileObject) {
+          if (fileObject.size === 0) {
+            return { ok: false, error: 'Uploaded file is empty.' };
+          }
+          if (fileObject.size > MAX_FILE_BYTES) {
+            return { ok: false, error: 'Uploaded file exceeds the 10 MB maximum size limit (TC-04).' };
+          }
+          const ab = await fileObject.arrayBuffer();
+          if (ext === '.pdf' || mimeType === 'application/pdf') {
+            fileType = 'PDF';
+            try {
+              extracted = await extractTextFromPdfArrayBuffer(ab);
+            } catch (err) {
+              return { ok: false, error: err.message };
+            }
+          } else {
+            fileType = 'TEXT';
+            extracted = new TextDecoder('utf-8').decode(new Uint8Array(ab));
+          }
+        } else if (rawText && typeof rawText === 'string') {
+          if (new Blob([rawText]).size > MAX_FILE_BYTES) {
+            return { ok: false, error: 'Document exceeds the 10 MB maximum upload limit.' };
+          }
+          extracted = rawText;
+        } else {
+          return { ok: false, error: 'No document content provided.' };
+        }
+
+        const cleaned = cleanExtractedText(extracted);
+        const alphaWords = cleaned.match(/[A-Za-z]{3,}/g) || [];
+        if (cleaned.length < 80 || alphaWords.length < 12) {
+          return {
+            ok: false,
+            error:
+              'Low or no machine-readable text detected. Scanned/image-only PDFs or corrupt files cannot be processed without OCR preprocessing.'
+          };
+        }
+
+        const segments = segmentTopicalPassages(cleaned);
+        const concepts = extractKeyConcepts(cleaned);
+
+        return {
+          ok: true,
+          fileName: safeName,
+          fileType,
+          cleanedText: cleaned,
+          segments,
+          concepts,
+          summary: cleaned.slice(0, 280) + (cleaned.length > 280 ? '...' : ''),
+          stats: {
+            characters: cleaned.length,
+            words: cleaned.split(/\s+/).filter(Boolean).length,
+            passages: segments.length,
+            conceptsExtracted: concepts.length
+          }
+        };
+      }
+
+      function rotateOptions(correct, distractors, seed) {
+        const unique = [correct];
+        for (const d of distractors) {
+          if (d && !unique.some((u) => u.toLowerCase() === d.toLowerCase())) {
+            unique.push(d);
+          }
+          if (unique.length === 4) break;
+        }
+        let poolIdx = 0;
+        while (unique.length < 4 && poolIdx < OSS_DISTRACTOR_POOL.length) {
+          const candidate = OSS_DISTRACTOR_POOL[(poolIdx + seed) % OSS_DISTRACTOR_POOL.length];
+          if (!unique.some((u) => u.toLowerCase() === candidate.toLowerCase())) {
+            unique.push(candidate);
+          }
+          poolIdx++;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const correctPos = seed % 4;
+        const arranged = new Array(4);
+        arranged[correctPos] = unique[0];
+        let dIdx = 1;
+        for (let i = 0; i < 4; i++) {
+          if (i !== correctPos) arranged[i] = unique[dIdx++];
+        }
+
+        return {
+          option_a: arranged[0],
+          option_b: arranged[1],
+          option_c: arranged[2],
+          option_d: arranged[3],
+          correct_option: letters[correctPos]
+        };
+      }
+
+      function normalizeClause(text) {
+        const clean = text.trim().replace(/\s+/g, ' ').replace(/[.;:,]+$/, '');
+        return clean.charAt(0).toUpperCase() + clean.slice(1) + '.';
+      }
+
+      function generateMCQsFromText({
+        cleanedText,
+        questionCount = 5,
+        difficultyLevel = 'Intermediate',
+        topicFilter = ''
+      }) {
+        const targetCount = Math.max(1, Math.min(15, Number(questionCount) || 5));
+        const sentences = (cleanedText.replace(/\n+/g, ' ').match(/[^.!?]+[.!?]+/g) || [])
+          .map((s) => s.trim())
+          .filter((s) => s.length >= 45 && s.length <= 420);
+
+        if (sentences.length === 0) return [];
+
+        const orderedSentences = topicFilter
+          ? [
+              ...sentences.filter((s) => s.toLowerCase().includes(topicFilter.toLowerCase())),
+              ...sentences.filter((s) => !s.toLowerCase().includes(topicFilter.toLowerCase()))
+            ]
+          : sentences;
+
+        const candidates = [];
+        const otherStatements = [];
+
+        for (const s of orderedSentences) {
+          const purposeMatch = s.match(
+            /^(?:In\s+([^,]+),\s+)?(.+?)\s+(?:in order to|to)\s+((?:reduce|improve|ensure|prevent|enable|validate|standardize|measure|maintain|identify|eliminate|lower|increase)[^.]+)\.?$/i
+          );
+          if (purposeMatch) {
+            const subject = (purposeMatch[1] || purposeMatch[2]).trim();
+            const shortSubj = subject.length > 90 ? subject.slice(0, 90).replace(/\s+\S*$/, '') : subject;
+            const stem =
+              difficultyLevel === 'Foundational'
+                ? `According to the training manual, what is the primary purpose of ${shortSubj.charAt(0).toLowerCase() + shortSubj.slice(1)}?`
+                : `What is the primary methodological objective of ${shortSubj.charAt(0).toLowerCase() + shortSubj.slice(1)}?`;
+            const correct = normalizeClause(`To ${purposeMatch[3]}`);
+            candidates.push({ stem, correct, source: s });
+            otherStatements.push(correct);
+            continue;
+          }
+
+          const defMatch = s.match(
+            /^(.{4,70}?)\s+(?:is defined as|refers to|denotes|means|is)\s+([^.]{20,220})\.?$/i
+          );
+          if (defMatch && !/^(It|This|That|These|There|They)\b/i.test(defMatch[1].trim())) {
+            const term = defMatch[1].trim().replace(/^(The|A|An)\s+/i, '');
+            const predicate = normalizeClause(defMatch[2]);
+            const stem =
+              difficultyLevel === 'Advanced'
+                ? `Which technical specification accurately characterizes "${term}" in the context of official statistical practice?`
+                : `Which of the following best defines "${term}" as described in the uploaded material?`;
+            candidates.push({ stem, correct: predicate, source: s });
+            otherStatements.push(predicate);
+            continue;
+          }
+
+          const ruleMatch = s.match(
+            /^(.{5,80}?)\s+(ensures|requires|validates|enables|prevents|reduces|standardizes|supports)\s+([^.]{15,200})\.?$/i
+          );
+          if (ruleMatch && !/^(It|This|That|These)\b/i.test(ruleMatch[1].trim())) {
+            const subject = ruleMatch[1].trim();
+            const verb = ruleMatch[2].toLowerCase();
+            const obj = normalizeClause(`${verb.charAt(0).toUpperCase() + verb.slice(1)} ${ruleMatch[3]}`);
+            const stem = `In the statistical workflow described, what key function does ${subject} perform?`;
+            candidates.push({ stem, correct: obj, source: s });
+            otherStatements.push(obj);
+            continue;
+          }
+
+          const words = s.split(/\s+/);
+          if (words.length >= 10) {
+            const cleanStmt = normalizeClause(s);
+            const topicWords = s.match(/\b[A-Za-z][a-zA-Z\-]{4,}\b/g) || ['the statistical procedure'];
+            const anchor = topicWords.slice(0, 3).join(' ');
+            const stem = `Which statement accurately reflects the source guideline regarding "${anchor}"?`;
+            candidates.push({ stem, correct: cleanStmt, source: s });
+            otherStatements.push(cleanStmt);
+          }
+        }
+
+        const mcqs = [];
+        const usedStems = new Set();
+
+        for (let i = 0; i < candidates.length && mcqs.length < targetCount; i++) {
+          const c = candidates[i];
+          if (usedStems.has(c.stem.toLowerCase())) continue;
+
+          const localDistractors = otherStatements.filter(
+            (stmt) => stmt !== c.correct && stmt.length >= 20 && stmt.length <= 200
+          );
+          const poolSlice = [
+            ...localDistractors.slice(0, 2),
+            OSS_DISTRACTOR_POOL[i % OSS_DISTRACTOR_POOL.length],
+            OSS_DISTRACTOR_POOL[(i + 3) % OSS_DISTRACTOR_POOL.length],
+            OSS_DISTRACTOR_POOL[(i + 7) % OSS_DISTRACTOR_POOL.length]
+          ];
+
+          const opts = rotateOptions(c.correct, poolSlice, i + 1);
+          const distinctCount = new Set(
+            [opts.option_a, opts.option_b, opts.option_c, opts.option_d].map((o) => o.toLowerCase())
+          ).size;
+          if (distinctCount < 4 || c.stem.length < 20) continue;
+
+          usedStems.add(c.stem.toLowerCase());
+          mcqs.push({
+            question_stem: c.stem,
+            ...opts,
+            difficulty_level: difficultyLevel,
+            explanation: `Correct Answer: Option ${opts.correct_option}. Source reference: "${c.source}"`
+          });
+        }
+
+        return mcqs;
+      }
+
+      function getEffectiveDomainsForUser(db, user) {
+        const overrides = db.roleBenchmarks[user.role_title] || {};
+        return db.domains.map((dom) => {
+          const ov = overrides[dom.competency_id];
+          return ov ? { ...dom, benchmark_score: ov.benchmark_score, weight: ov.weight } : { ...dom };
+        });
+      }
+
+      function buildDashboardPayload(db, user) {
+        const effectiveDomains = getEffectiveDomainsForUser(db, user);
+        const gapSummary = computeCompetencyGaps(effectiveDomains, user.observed_scores);
+        const recommendedCourses = recommendIGOTCourses(
+          gapSummary.domainGaps,
+          db.courses,
+          user.completed_courses || []
+        );
+        const completedCourses = db.courses.filter((c) =>
+          (user.completed_courses || []).includes(c.course_id)
+        );
+        const userHistory = db.assessmentResults
+          .filter((r) => r.user_id === user.user_id)
+          .sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at));
+
+        const quizzesWithCounts = db.quizzes
+          .map((q) => {
+            const dom = db.domains.find((d) => d.competency_id === q.competency_id);
+            const mat = db.materials.find((m) => m.material_id === q.material_id);
+            return {
+              ...q,
+              domain_name: dom ? dom.domain_name : 'General OSS',
+              source_file: mat ? mat.file_name : 'Uploaded Document'
+            };
+          })
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        return {
+          user: { ...user },
+          availableRoles: Object.keys(db.roleBenchmarks),
+          gapSummary,
+          recommendedCourses,
+          completedCourses,
+          materials: db.materials
+            .slice()
+            .sort((a, b) => new Date(b.upload_timestamp) - new Date(a.upload_timestamp)),
+          quizzes: quizzesWithCounts,
+          assessmentResults: userHistory
+        };
+      }
+
+      function getActiveUser(db) {
+        return db.users.find((u) => u.user_id === state.userId) || db.users[0];
+      }
+
+      const state = {
+        userId: 'u_analyst',
+        profiles: [],
+        dashboard: null,
+        diagnostic: null,
+        activeQuiz: null,
+        lastGeneratedQuizId: null,
+        uploadedFileObject: null,
+        uploadedFileMeta: null,
+        adminData: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type = 'info') {
+        const el = $('toastBanner');
+        el.textContent = message;
+        el.className = `toast ${type}`;
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.className = 'toast hidden';
+        }, 5000);
+      }
+
+      function switchView(viewName) {
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+        document.querySelectorAll('.view').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === `view-${viewName}`);
+        });
+        if (viewName === 'admin') {
+          loadAdminView();
+        }
+      }
+
+      function init() {
+        bindEvents();
+        const db = readDb();
+        state.profiles = db.users;
+        renderProfileSelect();
+        refreshDashboard();
+        loadDiagnostic();
+        loadSamples();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchView(btn.dataset.view));
+        });
+
+        $('profileSelect').addEventListener('change', (e) => {
+          state.userId = e.target.value;
+          state.activeQuiz = null;
+          $('quizResultContainer').classList.add('hidden');
+          refreshDashboard();
+          loadDiagnostic();
+          if (document.querySelector('#view-admin.active')) {
+            loadAdminView();
+          }
+          showToast(
+            `Switched active profile to ${state.dashboard.user.full_name} (${state.dashboard.user.role_title}).`
+          );
+        });
+
+        $('saveRoleBtn').addEventListener('click', () => {
+          const role_title = $('roleSelect').value;
+          const db = readDb();
+          const user = getActiveUser(db);
+          if (!db.roleBenchmarks[role_title]) {
+            showToast('Invalid statistical role selected.', 'error');
+            return;
+          }
+          if (role_title === 'Training Admin' && user.access_role !== 'admin') {
+            showToast(
+              'RBAC Denied: Only authorized Training Admins may assume admin privileges.',
+              'error'
+            );
+            return;
+          }
+          user.role_title = role_title;
+          writeDb(db);
+          refreshDashboard();
+          loadDiagnostic();
+          showToast(
+            `Statistical role updated to ${role_title}. Competency benchmarks refreshed.`,
+            'success'
+          );
+        });
+
+        $('diagnosticForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const db = readDb();
+          const user = getActiveUser(db);
+          const formData = new FormData(e.target);
+          let correctCount = 0;
+
+          for (const item of db.diagnosticBank) {
+            const chosen = formData.get(item.diag_id);
+            if (chosen !== null) {
+              const isCorrect = Number(chosen) === item.correct_index;
+              if (isCorrect) correctCount++;
+              const prev = Number(user.observed_scores[item.competency_id] ?? 0.5);
+              const next = isCorrect ? Math.min(0.95, prev + 0.1) : Math.max(0.35, prev - 0.08);
+              user.observed_scores[item.competency_id] = Math.round(next * 100) / 100;
+            }
+          }
+
+          const dash = buildDashboardPayload(db, user);
+          db.assessmentResults.push({
+            result_id: `res_${Date.now()}`,
+            user_id: user.user_id,
+            quiz_id: 'diagnostic_baseline',
+            quiz_title: 'Role Competency Diagnostic Evaluation',
+            competency_id: 'all',
+            score_obtained: correctCount,
+            max_score: db.diagnosticBank.length,
+            accuracy_pct: Math.round((correctCount / db.diagnosticBank.length) * 1000) / 10,
+            readiness_snapshot: dash.gapSummary.sReadiness,
+            completed_at: new Date().toISOString()
+          });
+
+          writeDb(db);
+          refreshDashboard();
+          showToast('Diagnostic evaluation scored. Competency gaps & iGOT recommendations updated.', 'success');
+          switchView('gaps');
+        });
+
+        $('materialFile').addEventListener('change', handleFilePick);
+        $('uploadForm').addEventListener('submit', handleGenerateMcqs);
+
+        $('attemptGeneratedBtn').addEventListener('click', () => {
+          if (!state.lastGeneratedQuizId) return;
+          openQuiz(state.lastGeneratedQuizId);
+          switchView('quiz');
+        });
+
+        $('quizSelect').addEventListener('change', (e) => {
+          if (e.target.value) openQuiz(e.target.value);
+        });
+
+        $('adminRoleSelect').addEventListener('change', renderAdminBenchmarks);
+
+        $('resetDemoBtn').addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          memoryDbFallback = null;
+          const db = readDb();
+          state.profiles = db.users;
+          state.userId = 'u_analyst';
+          state.activeQuiz = null;
+          $('profileSelect').value = state.userId;
+          $('quizResultContainer').classList.add('hidden');
+          $('generationOutputPanel').classList.add('hidden');
+          refreshDashboard();
+          loadDiagnostic();
+          showToast('Demo data restored to initial baseline state.', 'success');
+        });
+      }
+
+      function renderProfileSelect() {
+        const sel = $('profileSelect');
+        sel.innerHTML = state.profiles
+          .map(
+            (p) =>
+              `<option value="${escapeHtml(p.user_id)}" ${p.user_id === state.userId ? 'selected' : ''}>${escapeHtml(
+                p.full_name
+              )} (${escapeHtml(p.role_title)})</option>`
+          )
+          .join('');
+      }
+
+      function refreshDashboard() {
+        const db = readDb();
+        const user = getActiveUser(db);
+        state.dashboard = buildDashboardPayload(db, user);
+        renderAll();
+      }
+
+      function renderAll() {
+        const d = state.dashboard;
+        if (!d) return;
+
+        $('roleBadge').textContent = d.user.role_title;
+        $('kpiReadiness').textContent = `${d.gapSummary.sReadiness} / 100`;
+        $('kpiRoleMeta').textContent = `Role: ${d.user.role_title} • G_overall: ${d.gapSummary.gOverall}`;
+        $('kpiGaps').textContent = `${d.gapSummary.priorityGapCount} Domains`;
+        const topGap = d.gapSummary.domainGaps.find((g) => g.gap_value > 0);
+        $('kpiTopGap').textContent = topGap
+          ? `Top Deficit: ${topGap.domain_name} (${topGap.gap_value.toFixed(2)})`
+          : 'All role benchmarks met';
+        $('kpiCourses').textContent = `${d.recommendedCourses.length} Recommended`;
+
+        renderRoleSelectorAndBenchmarks();
+        renderGapSection();
+        renderIgotSection();
+        renderUploadDomainOptions();
+        renderQuizSelect();
+        renderAnalyticsSection();
+      }
+
+      function renderRoleSelectorAndBenchmarks() {
+        const d = state.dashboard;
+        const roleSel = $('roleSelect');
+        const selectableRoles = d.availableRoles.filter(
+          (r) => r !== 'Training Admin' || d.user.access_role === 'admin'
+        );
+        roleSel.innerHTML = selectableRoles
+          .map(
+            (r) =>
+              `<option value="${escapeHtml(r)}" ${r === d.user.role_title ? 'selected' : ''}>${escapeHtml(r)}</option>`
+          )
+          .join('');
+
+        $('roleBenchmarksPreview').innerHTML = d.gapSummary.domainGaps
+          .map(
+            (g) =>
+              `<span class="chip"><strong>${escapeHtml(g.domain_name)}</strong>: Target ${g.c_req.toFixed(
+                2
+              )} | Weight ${g.weight.toFixed(2)}</span>`
+          )
+          .join('');
+      }
+
+      function loadDiagnostic() {
+        const db = readDb();
+        const questions = db.diagnosticBank.map((q) => {
+          const dom = db.domains.find((d) => d.competency_id === q.competency_id);
+          return {
+            diag_id: q.diag_id,
+            competency_id: q.competency_id,
+            domain_name: dom ? dom.domain_name : q.competency_id,
+            question: q.question,
+            options: q.options
+          };
+        });
+        state.diagnostic = { questions };
+        $('diagnosticForm').innerHTML = questions
+          .map(
+            (q, idx) => `
+            <div class="question-card">
+              <div class="question-stem">
+                <span class="badge badge-navy" style="margin-right:6px;">${escapeHtml(q.domain_name)}</span>
+                ${idx + 1}. ${escapeHtml(q.question)}
+              </div>
+              <div class="option-list">
+                ${q.options
+                  .map(
+                    (opt, optIdx) => `
+                  <label class="option-item">
+                    <input type="radio" name="${escapeHtml(q.diag_id)}" value="${optIdx}" required />
+                    <span>${escapeHtml(opt)}</span>
+                  </label>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+
+      function renderGapSection() {
+        const { domainGaps, gOverall, sReadiness } = state.dashboard.gapSummary;
+        $('gapFormulaSummary').innerHTML = `G<sub>overall</sub> = ${gOverall.toFixed(
+          3
+        )} &nbsp;|&nbsp; S<sub>readiness</sub> = ${sReadiness}`;
+
+        const barsHtml = domainGaps
+          .map((g) => {
+            const obsPct = Math.round(g.c_obs * 100);
+            const gapPct = Math.round(g.gap_value * 100);
+            return `
+              <div class="gap-bar-row">
+                <div class="gap-bar-meta">
+                  <strong>${escapeHtml(g.domain_name)}</strong>
+                  <span>Target: ${g.c_req.toFixed(2)} | Observed: ${g.c_obs.toFixed(
+              2
+            )} | Gap G<sub>i</sub>: <strong>${g.gap_value.toFixed(2)}</strong></span>
+                </div>
+                <div class="gap-track" title="Observed ${g.c_obs.toFixed(2)} vs Target ${g.c_req.toFixed(2)}">
+                  <div class="gap-fill-observed" style="width:${obsPct}%"></div>
+                  ${
+                    gapPct > 0
+                      ? `<div class="gap-fill-deficit" style="left:${obsPct}%;width:${gapPct}%"></div>`
+                      : ''
+                  }
+                </div>
+              </div>`;
+          })
+          .join('');
+
+        $('gapBarsContainer').innerHTML =
+          barsHtml +
+          `<div class="gap-legend">
+            <span><span class="legend-swatch" style="background:#1e293b;"></span>Observed Proficiency (C<sub>obs,i</sub>)</span>
+            <span><span class="legend-swatch" style="background:repeating-linear-gradient(-45deg,#cbd5e1,#cbd5e1 4px,#f8fafc 4px,#f8fafc 8px);"></span>Skill Gap to Target (G<sub>i</sub>)</span>
+          </div>`;
+
+        $('gapTableBody').innerHTML = domainGaps
+          .map(
+            (g) => `
+            <tr>
+              <td>${g.priority_rank ? `<span class="badge badge-amber">#${g.priority_rank}</span>` : '—'}</td>
+              <td><strong>${escapeHtml(g.domain_name)}</strong><br><small class="hint-text">${escapeHtml(
+              g.category
+            )}</small></td>
+              <td>${g.c_req.toFixed(2)}</td>
+              <td>${g.c_obs.toFixed(2)}</td>
+              <td><strong>${g.gap_value.toFixed(2)}</strong></td>
+              <td>${g.weight.toFixed(2)}</td>
+              <td>${g.weighted_severity.toFixed(3)}</td>
+              <td><span class="badge ${g.gap_value > 0 ? 'badge-amber' : 'badge-teal'}">${escapeHtml(
+              g.status
+            )}</span></td>
+            </tr>`
+          )
+          .join('');
+      }
+
+      function renderIgotSection() {
+        const { recommendedCourses, completedCourses } = state.dashboard;
+
+        $('igotRecommendationsList').innerHTML =
+          recommendedCourses.length === 0
+            ? '<p class="panel-desc">All available iGOT Karmayogi courses in this catalogue have been completed.</p>'
+            : recommendedCourses
+                .map(
+                  (c) => `
+              <div class="item-card">
+                <div>
+                  <div class="item-card-title">
+                    ${
+                      c.priority_rank
+                        ? `<span class="badge badge-amber" style="margin-right:6px;">Priority ${c.priority_rank} (Gap ${c.gap_value.toFixed(
+                            2
+                          )})</span>`
+                        : '<span class="badge badge-teal" style="margin-right:6px;">Enrichment</span>'
+                    }
+                    ${escapeHtml(c.course_title)}
+                  </div>
+                  <div class="item-card-sub">
+                    Domain: <strong>${escapeHtml(c.domain_name)}</strong> • ${escapeHtml(
+                    c.provider
+                  )} • ${escapeHtml(c.difficulty_level)} • ${c.duration_hours} hrs • Relevance R<sub>score</sub>: ${
+                    c.r_score
+                  }
+                  </div>
+                </div>
+                <div class="item-card-actions">
+                  <a class="btn btn-sm" href="${escapeHtml(c.ecosystem_url)}" target="_blank" rel="noopener noreferrer">Open iGOT</a>
+                  <button class="btn btn-teal btn-sm" data-complete-course="${escapeHtml(c.course_id)}">Mark Completed</button>
+                </div>
+              </div>`
+                )
+                .join('');
+
+        $('igotRecommendationsList')
+          .querySelectorAll('[data-complete-course]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => completeIgotCourse(btn.getAttribute('data-complete-course')));
+          });
+
+        $('igotCompletedList').innerHTML =
+          completedCourses.length === 0
+            ? '<p class="panel-desc">No completed iGOT modules recorded yet for this learner.</p>'
+            : completedCourses
+                .map(
+                  (c) => `
+              <div class="item-card">
+                <div>
+                  <div class="item-card-title">${escapeHtml(c.course_title)}</div>
+                  <div class="item-card-sub">${escapeHtml(c.provider)} • ${c.duration_hours} hrs</div>
+                </div>
+                <span class="badge badge-teal">Completed</span>
+              </div>`
+                )
+                .join('');
+      }
+
+      function completeIgotCourse(courseId) {
+        const db = readDb();
+        const user = getActiveUser(db);
+        const course = db.courses.find((c) => c.course_id === courseId);
+        if (!course) {
+          showToast('iGOT course not found.', 'error');
+          return;
+        }
+        user.completed_courses = user.completed_courses || [];
+        if (!user.completed_courses.includes(courseId)) {
+          user.completed_courses.push(courseId);
+          const prev = Number(user.observed_scores[course.competency_id] ?? 0.5);
+          user.observed_scores[course.competency_id] = Math.min(0.96, Math.round((prev + 0.14) * 100) / 100);
+        }
+        writeDb(db);
+        refreshDashboard();
+        showToast('iGOT module logged as completed. Competency score & Readiness Index updated!', 'success');
+      }
+
+      function renderUploadDomainOptions() {
+        const domains = state.dashboard.gapSummary.domainGaps;
+        $('targetDomainSelect').innerHTML = domains
+          .map((d) => `<option value="${escapeHtml(d.competency_id)}">${escapeHtml(d.domain_name)}</option>`)
+          .join('');
+      }
+
+      function loadSamples() {
+        const names = Object.keys(SAMPLE_MANUALS);
+        const container = $('sampleButtons');
+        container.innerHTML = names
+          .map(
+            (name) =>
+              `<button type="button" class="btn btn-sm" data-sample="${escapeHtml(name)}">${escapeHtml(
+                name
+              )}</button>`
+          )
+          .join('');
+        container.querySelectorAll('[data-sample]').forEach((btn) => {
+          btn.addEventListener('click', () => useSampleManual(btn.getAttribute('data-sample')));
+        });
+      }
+
+      function useSampleManual(fileName) {
+        const text = SAMPLE_MANUALS[fileName];
+        if (!text) return;
+        state.uploadedFileObject = null;
+        state.uploadedFileMeta = { fileName, mimeType: 'text/plain' };
+        $('materialFile').value = '';
+        $('rawTextInput').value = text;
+        $('fileStatusNote').textContent = `Loaded sample manual: ${fileName}`;
+        showToast(`Loaded "${fileName}" into the extractor. Click "Validate, Extract & Generate MCQs".`);
+      }
+
+      function handleFilePick(e) {
+        const file = e.target.files[0];
+        if (!file) {
+          state.uploadedFileObject = null;
+          state.uploadedFileMeta = null;
+          $('fileStatusNote').textContent = 'No file selected.';
+          return;
+        }
+        state.uploadedFileObject = file;
+        state.uploadedFileMeta = {
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream'
+        };
+        $('fileStatusNote').textContent = `Ready: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      }
+
+      async function handleGenerateMcqs(e) {
+        e.preventDefault();
+        const rawText = $('rawTextInput').value.trim();
+        const hasPickedFile = Boolean(state.uploadedFileObject);
+
+        if (!hasPickedFile && !rawText) {
+          showToast('Please upload a PDF/TXT manual, load a sample manual, or paste text first.', 'error');
+          return;
+        }
+
+        const btn = $('generateMcqBtn');
+        btn.disabled = true;
+        btn.textContent = 'Extracting & Synthesizing...';
+
+        try {
+          const extraction = await validateAndExtractMaterial(
+            hasPickedFile
+              ? {
+                  fileName: state.uploadedFileMeta.fileName,
+                  mimeType: state.uploadedFileMeta.mimeType,
+                  fileObject: state.uploadedFileObject
+                }
+              : {
+                  fileName:
+                    (state.uploadedFileMeta && state.uploadedFileMeta.fileName) ||
+                    'pasted_statistical_excerpt.txt',
+                  mimeType: 'text/plain',
+                  rawText
+                }
+          );
+
+          if (!extraction.ok) {
+            showToast(extraction.error, 'error');
+            return;
+          }
+
+          const db = readDb();
+          const user = getActiveUser(db);
+          const difficulty = $('difficultySelect').value;
+          const requestedCount = Math.max(1, Math.min(15, Number($('questionCountSelect').value) || 5));
+          const competencyId = $('targetDomainSelect').value;
+          const topicFilter = $('topicFilterInput').value.trim();
+
+          const mcqs = generateMCQsFromText({
+            cleanedText: extraction.cleanedText,
+            questionCount: requestedCount,
+            difficultyLevel: difficulty,
+            topicFilter
+          });
+
+          if (mcqs.length === 0) {
+            showToast(
+              'Could not extract sufficient structured concepts to synthesize valid MCQs from this document.',
+              'error'
+            );
+            return;
+          }
+
+          const materialId = `mat_${Date.now()}`;
+          const quizId = `quiz_${Date.now()}`;
+
+          const materialRecord = {
+            material_id: materialId,
+            uploaded_by: user.user_id,
+            file_name: extraction.fileName,
+            file_type: extraction.fileType,
+            competency_id: competencyId,
+            extracted_text_summary: extraction.summary,
+            upload_timestamp: new Date().toISOString()
+          };
+
+          const quizTitle = `${extraction.fileName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')} (${difficulty})`;
+          const quizRecord = {
+            quiz_id: quizId,
+            material_id: materialId,
+            competency_id: competencyId,
+            quiz_title: quizTitle,
+            difficulty_level: difficulty,
+            total_questions: mcqs.length,
+            status: 'Published',
+            created_at: new Date().toISOString()
+          };
+
+          const mcqRecords = mcqs.map((m, idx) => ({
+            question_id: `q_${Date.now()}_${idx + 1}`,
+            quiz_id: quizId,
+            question_stem: m.question_stem,
+            option_a: m.option_a,
+            option_b: m.option_b,
+            option_c: m.option_c,
+            option_d: m.option_d,
+            correct_option: m.correct_option,
+            explanation: m.explanation
+          }));
+
+          db.materials.push(materialRecord);
+          db.quizzes.push(quizRecord);
+          db.mcqItems.push(...mcqRecords);
+          writeDb(db);
+
+          state.lastGeneratedQuizId = quizRecord.quiz_id;
+          $('generationOutputPanel').classList.remove('hidden');
+          $('genQuizTitle').textContent = quizRecord.quiz_title;
+          $('genStatsSummary').textContent = `Parsed ${extraction.stats.words} words across ${extraction.stats.passages} topical passages • Generated ${mcqRecords.length} verified MCQs (${quizRecord.difficulty_level})`;
+
+          $('genConceptsChips').innerHTML = extraction.concepts
+            .map((c) => `<span class="chip">${escapeHtml(c)}</span>`)
+            .join('');
+
+          $('genMcqPreviewList').innerHTML = mcqRecords
+            .map(
+              (m, i) => `
+              <div class="question-card" data-qid="${escapeHtml(m.question_id)}">
+                <div class="question-stem">Q${i + 1}. ${escapeHtml(m.question_stem)}</div>
+                <div class="stack-sm">
+                  <div><strong>A)</strong> ${escapeHtml(m.option_a)}</div>
+                  <div><strong>B)</strong> ${escapeHtml(m.option_b)}</div>
+                  <div><strong>C)</strong> ${escapeHtml(m.option_c)}</div>
+                  <div><strong>D)</strong> ${escapeHtml(m.option_d)}</div>
+                </div>
+                <div class="explanation-box">
+                  <strong>Key: ${escapeHtml(m.correct_option)}</strong> — ${escapeHtml(m.explanation)}
+                </div>
+              </div>`
+            )
+            .join('');
+
+          refreshDashboard();
+          showToast(
+            `Generated ${mcqRecords.length} MCQs and published quiz "${quizRecord.quiz_title}".`,
+            'success'
+          );
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Validate, Extract & Generate MCQs';
+        }
+      }
+
+      function renderQuizSelect() {
+        const sel = $('quizSelect');
+        const quizzes = state.dashboard.quizzes;
+        const current = state.activeQuiz?.quiz?.quiz_id || quizzes[0]?.quiz_id || '';
+        sel.innerHTML = quizzes
+          .map(
+            (q) =>
+              `<option value="${escapeHtml(q.quiz_id)}" ${q.quiz_id === current ? 'selected' : ''}>${escapeHtml(
+                q.quiz_title
+              )} (${q.total_questions} Qs)</option>`
+          )
+          .join('');
+
+        if (!state.activeQuiz && current) {
+          openQuiz(current);
+        }
+      }
+
+      function openQuiz(quizId) {
+        const db = readDb();
+        const quiz = db.quizzes.find((q) => q.quiz_id === quizId);
+        if (!quiz) {
+          showToast('Quiz not found.', 'error');
+          return;
+        }
+        const items = db.mcqItems.filter((i) => i.quiz_id === quizId);
+        const dom = db.domains.find((d) => d.competency_id === quiz.competency_id);
+        state.activeQuiz = {
+          quiz: { ...quiz, domain_name: dom ? dom.domain_name : 'General OSS' },
+          items
+        };
+        $('quizSelect').value = quizId;
+        $('quizResultContainer').classList.add('hidden');
+        renderActiveQuiz();
+      }
+
+      function renderActiveQuiz() {
+        const container = $('activeQuizContainer');
+        if (!state.activeQuiz) {
+          container.innerHTML = '<p class="panel-desc">No quizzes available.</p>';
+          return;
+        }
+        const { quiz, items } = state.activeQuiz;
+        container.innerHTML = `
+          <div class="chip" style="align-self:flex-start;">
+            Domain: <strong>${escapeHtml(quiz.domain_name)}</strong> • Difficulty: ${escapeHtml(
+          quiz.difficulty_level
+        )} • ${items.length} Questions
+          </div>
+          <form id="activeQuizForm" class="stack-md">
+            ${items
+              .map(
+                (item, idx) => `
+              <div class="question-card">
+                <div class="question-stem">${idx + 1}. ${escapeHtml(item.question_stem)}</div>
+                <div class="option-list">
+                  ${['A', 'B', 'C', 'D']
+                    .map((letter) => {
+                      const text = item[`option_${letter.toLowerCase()}`];
+                      return `
+                        <label class="option-item">
+                          <input type="radio" name="${escapeHtml(item.question_id)}" value="${letter}" required />
+                          <span><strong>${letter})</strong> ${escapeHtml(text)}</span>
+                        </label>`;
+                    })
+                    .join('')}
+                </div>
+              </div>`
+              )
+              .join('')}
+            <div class="panel-actions">
+              <button type="submit" class="btn btn-primary">Submit Quiz &amp; Update Mastery</button>
+            </div>
+          </form>`;
+
+        $('activeQuizForm').addEventListener('submit', handleQuizSubmit);
+      }
+
+      function handleQuizSubmit(e) {
+        e.preventDefault();
+        const quizId = state.activeQuiz.quiz.quiz_id;
+        const db = readDb();
+        const user = getActiveUser(db);
+        const quiz = db.quizzes.find((q) => q.quiz_id === quizId);
+        const items = db.mcqItems.filter((i) => i.quiz_id === quizId);
+
+        const fd = new FormData(e.target);
+        let scoreObtained = 0;
+
+        const review = items.map((item) => {
+          const selected = String(fd.get(item.question_id) || '').toUpperCase();
+          const isCorrect = selected === item.correct_option;
+          if (isCorrect) scoreObtained++;
+          return {
+            question_id: item.question_id,
+            question_stem: item.question_stem,
+            selected_option: selected || null,
+            correct_option: item.correct_option,
+            is_correct: isCorrect,
+            explanation: item.explanation
+          };
+        });
+
+        const maxScore = items.length;
+        const accuracyPct = maxScore > 0 ? Math.round((scoreObtained / maxScore) * 1000) / 10 : 0;
+        const quizRatio = maxScore > 0 ? scoreObtained / maxScore : 0.5;
+        const prevScore = Number(user.observed_scores[quiz.competency_id] ?? 0.5);
+        const updatedDomainScore = Math.max(
+          0.1,
+          Math.min(0.98, Math.round((prevScore * 0.65 + quizRatio * 0.35) * 100) / 100)
+        );
+        user.observed_scores[quiz.competency_id] = updatedDomainScore;
+
+        const preDash = buildDashboardPayload(db, user);
+        const resultRecord = {
+          result_id: `res_${Date.now()}`,
+          user_id: user.user_id,
+          quiz_id: quizId,
+          quiz_title: quiz.quiz_title,
+          competency_id: quiz.competency_id,
+          score_obtained: scoreObtained,
+          max_score: maxScore,
+          accuracy_pct: accuracyPct,
+          readiness_snapshot: preDash.gapSummary.sReadiness,
+          completed_at: new Date().toISOString()
+        };
+
+        db.assessmentResults.push(resultRecord);
+        writeDb(db);
+        refreshDashboard();
+
+        const resultBox = $('quizResultContainer');
+        resultBox.classList.remove('hidden');
+        resultBox.innerHTML = `
+          <div class="panel" style="margin-top:14px; border-color:#bfdbfe; background:#f8fafc;">
+            <h3>Quiz Graded: ${resultRecord.score_obtained} / ${resultRecord.max_score} (${resultRecord.accuracy_pct}%)</h3>
+            <p class="panel-desc" style="margin-bottom:12px;">
+              Updated Domain Proficiency (C<sub>obs,i</sub>): <strong>${updatedDomainScore.toFixed(
+                2
+              )}</strong> • New Readiness Index: <strong>${resultRecord.readiness_snapshot} / 100</strong>
+            </p>
+            <div class="stack-sm">
+              ${review
+                .map(
+                  (r, i) => `
+                <div class="question-card">
+                  <div class="question-stem">
+                    <span class="badge ${r.is_correct ? 'badge-teal' : 'badge-red'}" style="margin-right:6px;">
+                      ${r.is_correct ? 'Correct' : 'Incorrect'}
+                    </span>
+                    ${i + 1}. ${escapeHtml(r.question_stem)}
+                  </div>
+                  <div class="item-card-sub">Your Answer: <strong>${escapeHtml(
+                    r.selected_option || 'None'
+                  )}</strong> • Correct Key: <strong>${escapeHtml(r.correct_option)}</strong></div>
+                  <div class="explanation-box">${escapeHtml(r.explanation)}</div>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>`;
+
+        showToast(`Quiz logged! Readiness Index is now ${resultRecord.readiness_snapshot} / 100.`, 'success');
+      }
+
+      function renderAnalyticsSection() {
+        const results = state.dashboard.assessmentResults;
+        const chartBox = $('readinessTrendChart');
+
+        if (results.length === 0) {
+          chartBox.innerHTML =
+            '<p class="panel-desc">Complete a diagnostic or practice quiz to plot longitudinal readiness trends.</p>';
+        } else {
+          const width = 680;
+          const height = 210;
+          const padX = 48;
+          const padY = 26;
+          const plotW = width - padX * 2;
+          const plotH = height - padY * 2;
+
+          const points = results.map((r, i) => {
+            const x = results.length === 1 ? padX + plotW / 2 : padX + (i / (results.length - 1)) * plotW;
+            const val = Math.max(0, Math.min(100, Number(r.readiness_snapshot || r.accuracy_pct)));
+            const y = padY + ((100 - val) / 100) * plotH;
+            return { x, y, val, label: new Date(r.completed_at).toLocaleDateString() };
+          });
+
+          const polyline = points.map((p) => `${p.x},${p.y}`).join(' ');
+          chartBox.innerHTML = `
+            <svg viewBox="0 0 ${width} ${height}" width="100%" height="210" role="img" aria-label="Readiness score trend">
+              <line x1="${padX}" y1="${padY}" x2="${padX}" y2="${height - padY}" stroke="#cbd5e1" />
+              <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#cbd5e1" />
+              <text x="10" y="${padY + 4}" font-size="11" fill="#64748b">100</text>
+              <text x="16" y="${padY + plotH / 2 + 4}" font-size="11" fill="#64748b">50</text>
+              <text x="22" y="${height - padY + 4}" font-size="11" fill="#64748b">0</text>
+              <polyline fill="none" stroke="#1e3a8a" stroke-width="2.5" points="${polyline}" />
+              ${points
+                .map(
+                  (p) => `
+                <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />
+                <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">${p.val}</text>
+                <text x="${p.x}" y="${height - 6}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(
+                    p.label
+                  )}</text>`
+                )
+                .join('')}
+            </svg>`;
+        }
+
+        $('historyTableBody').innerHTML =
+          results.length === 0
+            ? '<tr><td colspan="5">No assessment attempts recorded yet.</td></tr>'
+            : results
+                .slice()
+                .reverse()
+                .map(
+                  (r) => `
+              <tr>
+                <td>${escapeHtml(new Date(r.completed_at).toLocaleString())}</td>
+                <td><strong>${escapeHtml(r.quiz_title)}</strong></td>
+                <td>${r.score_obtained} / ${r.max_score}</td>
+                <td>${r.accuracy_pct}%</td>
+                <td><strong>${r.readiness_snapshot} / 100</strong></td>
+              </tr>`
+                )
+                .join('');
+      }
+
+      function loadAdminView() {
+        const db = readDb();
+        const user = getActiveUser(db);
+
+        if (user.access_role !== 'admin') {
+          $('adminWorkspace').classList.add('hidden');
+          $('adminAccessDenied').classList.remove('hidden');
+          return;
+        }
+
+        const cohort = db.users
+          .filter((u) => u.access_role !== 'admin')
+          .map((learner) => {
+            const domains = getEffectiveDomainsForUser(db, learner);
+            const gaps = computeCompetencyGaps(domains, learner.observed_scores);
+            const attempts = db.assessmentResults.filter((r) => r.user_id === learner.user_id).length;
+            return {
+              user_id: learner.user_id,
+              full_name: learner.full_name,
+              employee_or_roll_id: learner.employee_or_roll_id,
+              role_title: learner.role_title,
+              department: learner.department,
+              sReadiness: gaps.sReadiness,
+              topGapDomain: gaps.domainGaps[0]?.gap_value > 0 ? gaps.domainGaps[0].domain_name : 'None',
+              attempts
+            };
+          });
+
+        state.adminData = {
+          cohort,
+          roleBenchmarks: db.roleBenchmarks,
+          domains: db.domains
+        };
+
+        $('adminAccessDenied').classList.add('hidden');
+        $('adminWorkspace').classList.remove('hidden');
+
+        $('cohortTableBody').innerHTML = cohort
+          .map(
+            (c) => `
+          <tr>
+            <td><strong>${escapeHtml(c.full_name)}</strong></td>
+            <td>${escapeHtml(c.employee_or_roll_id)}</td>
+            <td>${escapeHtml(c.role_title)}</td>
+            <td>${escapeHtml(c.department)}</td>
+            <td><strong>${c.sReadiness} / 100</strong></td>
+            <td>${escapeHtml(c.topGapDomain)}</td>
+            <td>${c.attempts}</td>
+          </tr>`
+          )
+          .join('');
+
+        const roleSel = $('adminRoleSelect');
+        const roles = Object.keys(db.roleBenchmarks);
+        roleSel.innerHTML = roles
+          .map((r) => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`)
+          .join('');
+        renderAdminBenchmarks();
+      }
+
+      function renderAdminBenchmarks() {
+        if (!state.adminData) return;
+        const role = $('adminRoleSelect').value;
+        const roleMap = state.adminData.roleBenchmarks[role] || {};
+        $('adminBenchmarkRows').innerHTML = state.adminData.domains
+          .map((dom) => {
+            const cfg = roleMap[dom.competency_id] || {
+              benchmark_score: dom.benchmark_score,
+              weight: dom.weight
+            };
+            return `
+            <div class="admin-bench-row">
+              <div><strong>${escapeHtml(dom.domain_name)}</strong><br><small class="hint-text">${escapeHtml(
+              dom.category
+            )}</small></div>
+              <div class="form-field">
+                <label>Target C<sub>req,i</sub></label>
+                <input type="number" step="0.05" min="0.1" max="1" value="${
+                  cfg.benchmark_score
+                }" id="req_${dom.competency_id}" class="text-input" />
+              </div>
+              <div class="form-field">
+                <label>Weight w<sub>i</sub></label>
+                <input type="number" step="0.05" min="0.1" max="3" value="${
+                  cfg.weight
+                }" id="wt_${dom.competency_id}" class="text-input" />
+              </div>
+              <button class="btn btn-primary btn-sm" data-save-bench="${escapeHtml(dom.competency_id)}">Save</button>
+            </div>`;
+          })
+          .join('');
+
+        $('adminBenchmarkRows')
+          .querySelectorAll('[data-save-bench]')
+          .forEach((btn) => {
+            btn.addEventListener('click', () =>
+              saveBenchmark(role, btn.getAttribute('data-save-bench'))
+            );
+          });
+      }
+
+      function saveBenchmark(roleTitle, competencyId) {
+        const db = readDb();
+        const user = getActiveUser(db);
+        if (user.access_role !== 'admin') {
+          showToast('Forbidden (RBAC): Administrative privileges required.', 'error');
+          return;
+        }
+        const benchmark_score = Math.max(0.1, Math.min(1.0, Number($(`req_${competencyId}`).value)));
+        const weight = Math.max(0.1, Math.min(3.0, Number($(`wt_${competencyId}`).value)));
+        db.roleBenchmarks[roleTitle][competencyId] = {
+          benchmark_score: Math.round(benchmark_score * 100) / 100,
+          weight: Math.round(weight * 100) / 100
+        };
+        writeDb(db);
+        state.adminData.roleBenchmarks = db.roleBenchmarks;
+        refreshDashboard();
+        showToast(`Updated benchmark for ${roleTitle}.`, 'success');
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
